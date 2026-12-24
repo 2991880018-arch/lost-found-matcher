@@ -1,0 +1,19 @@
+{
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "D:\\Android\\jdk-17"
+    },
+    {
+      "name": "JavaSE-21",
+      "path": "D:\\Android\\jdk-21",
+      "default": true
+    }
+  ],
+  "java.jdt.ls.java.home": "D:\\Android\\jdk-21",
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.maven.userSettings": "D:\\tools\\maven-settings.xml",
+  "java.configuration.maven.globalSettings": "D:\\tools\\maven-settings.xml",
+  "files.encoding": "utf8"
+}
