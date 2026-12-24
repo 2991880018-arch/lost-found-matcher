@@ -5,7 +5,9 @@ import com.lsh.lostfound.entity.LostFoundItem;
 import com.lsh.lostfound.service.SmartMatcher;
 import com.lsh.lostfound.util.DbUtil;
 
+import java.io.Console;
 import java.io.PrintStream;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +26,7 @@ public class Main {
     private static final String DEMO_TAG = "[演示]";
 
     public static void main(String[] args) {
-        initUtf8Console();
+        Charset consoleCharset = initConsoleEncoding();
 
         if (args != null && args.length > 0) {
             if ("--fault-demo".equalsIgnoreCase(args[0])) {
@@ -32,7 +34,7 @@ public class Main {
                 return;
             }
             if ("--interactive".equalsIgnoreCase(args[0])) {
-                runInteractiveMenu();
+                runInteractiveMenu(consoleCharset);
                 return;
             }
         }
@@ -225,7 +227,7 @@ public class Main {
     /**
      * 可选交互式控制台菜单（通过 --interactive 参数启动）。
      */
-    private static void runInteractiveMenu() {
+    private static void runInteractiveMenu(Charset consoleCharset) {
         System.out.println("=== 校园失物招领智能匹配系统（交互模式） ===");
         Properties props;
         try {
@@ -243,7 +245,7 @@ public class Main {
             return;
         }
 
-        try (Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8)) {
+        try (Scanner scanner = new Scanner(System.in, consoleCharset)) {
             while (true) {
                 System.out.println("\n请选择操作：1.登记寻物  2.登记招领  3.查看全部与类别统计  4.智能匹配并回写  5.删除记录  0.退出");
                 System.out.print("输入选项 > ");
@@ -346,11 +348,21 @@ public class Main {
         return list;
     }
 
-    private static void initUtf8Console() {
+    /**
+     * 自适应终端编码：
+     * - 若挂载在真实 Windows 终端（PowerShell 默认 GBK/936 或 CMD 65001），通过 System.console().charset()
+     *   动态读取当前控制台真实代码页输出；
+     * - 若运行在 VS Code 内部调试控制台（无 TTY 管道），则自动使用 UTF-8 输出。
+     */
+    private static Charset initConsoleEncoding() {
         try {
-            System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-            System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
+            Console console = System.console();
+            Charset cs = (console != null) ? console.charset() : StandardCharsets.UTF_8;
+            System.setOut(new PrintStream(System.out, true, cs));
+            System.setErr(new PrintStream(System.err, true, cs));
+            return cs;
         } catch (Exception ignored) {
+            return Charset.defaultCharset();
         }
     }
 }

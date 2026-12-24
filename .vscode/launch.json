@@ -7,7 +7,7 @@
       "request": "launch",
       "mainClass": "com.lsh.lostfound.Main",
       "projectName": "lost-found-matcher",
-      "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+      "vmArgs": "-Dfile.encoding=UTF-8",
       "console": "integratedTerminal"
     },
     {
@@ -17,7 +17,7 @@
       "mainClass": "com.lsh.lostfound.Main",
       "projectName": "lost-found-matcher",
       "args": "--fault-demo",
-      "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+      "vmArgs": "-Dfile.encoding=UTF-8",
       "console": "integratedTerminal"
     },
     {
@@ -27,7 +27,7 @@
       "mainClass": "com.lsh.lostfound.Main",
       "projectName": "lost-found-matcher",
       "args": "--interactive",
-      "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+      "vmArgs": "-Dfile.encoding=UTF-8",
       "console": "integratedTerminal"
     }
   ]

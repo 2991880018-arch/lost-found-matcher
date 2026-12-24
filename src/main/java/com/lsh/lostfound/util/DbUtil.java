@@ -3,6 +3,8 @@ package com.lsh.lostfound.util;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -43,10 +45,12 @@ public final class DbUtil {
         Properties props = new Properties();
         boolean loadedFromFile = false;
 
-        // 1. 优先从 classpath (src/main/resources) 读取，使用 try-with-resources 自动关闭流
+        // 1. 优先从 classpath (src/main/resources) 读取，显式按 UTF-8 解析，使用 try-with-resources 自动关闭流
         try (InputStream in = DbUtil.class.getClassLoader().getResourceAsStream(resourceName)) {
             if (in != null) {
-                props.load(in);
+                try (InputStreamReader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+                    props.load(reader);
+                }
                 loadedFromFile = true;
             }
         } catch (IOException e) {
@@ -61,8 +65,9 @@ public final class DbUtil {
             };
             for (Path path : fallbacks) {
                 if (Files.exists(path)) {
-                    try (InputStream fileIn = new FileInputStream(path.toFile())) {
-                        props.load(fileIn);
+                    try (InputStream fileIn = new FileInputStream(path.toFile());
+                         InputStreamReader reader = new InputStreamReader(fileIn, StandardCharsets.UTF_8)) {
+                        props.load(reader);
                         loadedFromFile = true;
                         break;
                     } catch (IOException e) {
