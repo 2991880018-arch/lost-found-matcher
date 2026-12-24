@@ -10,20 +10,25 @@ if exist "D:\Android\jdk-21\bin\java.exe" (
     set "JAVA=java"
 )
 
+set "MVN_ARGS=-q"
+if exist "D:\tools\maven-settings.xml" (
+    set "MVN_ARGS=-q -s D:\tools\maven-settings.xml"
+)
+
 if not exist "target\classes\com\lsh\lostfound\Main.class" (
-    echo [编译] 正在使用 Maven 编译工程...
-    call mvn -q compile
+    echo [BUILD] Compiling project with Maven...
+    call mvn %MVN_ARGS% compile
     if errorlevel 1 (
-        echo [错误] Maven 编译失败，请检查 JDK 与 Maven 配置。
+        echo [ERROR] Maven compile failed.
         exit /b 1
     )
 )
 
 if not exist "target\cp.txt" (
-    echo [依赖] 正在生成运行期 Classpath...
-    call mvn -q dependency:build-classpath "-Dmdep.outputFile=target\cp.txt"
+    echo [DEPS] Building runtime classpath...
+    call mvn %MVN_ARGS% dependency:build-classpath "-Dmdep.outputFile=target\cp.txt"
     if errorlevel 1 (
-        echo [错误] 生成 Classpath 失败。
+        echo [ERROR] Failed to build classpath.
         exit /b 1
     )
 )
